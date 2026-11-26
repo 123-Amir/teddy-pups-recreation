@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Shantell+Sans:ital,wght@0,400;0,500;0,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-h: 4.75rem;
+  --bar-h: 0px;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  accent-color: #a24a1a;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 4rem;
+    --bar-h: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-milk font-sans text-cocoa antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.wrap {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 110rem;
+}
+
+.font-scrawl {
+  font-family: 'Shantell Sans', 'Shantell', 'Comic Sans MS', cursive;
+}
+
+.btn {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-200;
+}
+
+.btn-primary {
+  @apply btn bg-toffee text-milk hover:bg-toffee-deep;
+}
+
+.btn-ghost {
+  @apply btn border-2 border-cocoa/20 text-cocoa hover:border-cocoa/50;
+}
+
+.btn-whatsapp {
+  @apply btn bg-[#25d366] text-[#0b3d1e] hover:brightness-95;
+}
+
+.eyebrow {
+  @apply font-scrawl text-lg text-toffee;
+}
+
+.skip-link {
+  @apply fixed left-4 top-4 z-[100] rounded-full bg-cocoa px-5 py-3 font-semibold text-milk;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@keyframes tp-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+.tp-twinkle {
+  animation: tp-twinkle 4.8s ease-in-out infinite;
+}
+
+.blank-input {
+  display: inline-block;
+  --size: 14ch;
+}
+
+.blank-input input,
+.blank-input select {
+  @apply rounded-lg border-b-2 border-toffee/60 bg-honey-soft/30 px-2 py-0.5 text-cocoa outline-none transition-colors focus:border-toffee;
+  width: var(--size);
+  font: inherit;
+}
+
+.blank-select select {
+  width: auto;
+  min-width: 16ch;
+}
