@@ -26,7 +26,6 @@ Requirements: Node.js 20.19+ or 22.12+ and npm.
 
 ```powershell
 npm ci
-Copy-Item .env.example .env
 npm run dev
 ```
 
@@ -114,38 +113,3 @@ from manual checks and lists work still pending.
 - Asset licensing/provenance needs confirmation before public redistribution.
 - No GitHub repository or live deployment has been created as part of this
   preparation.
-
-## GitHub handoff (not performed)
-
-Create an empty GitHub repository, then from the project directory run:
-
-```powershell
-git init
-git add .
-git commit -m "Prepare TeddyPups recreation for review"
-git branch -M main
-git remote add origin https://github.com/<account>/<repository>.git
-git push -u origin main
-```
-
-The `.gitignore` excludes local environment files, dependencies, and build
-output. Review the staged files before the first push; commit `.env.example`,
-not `.env`.
-
-## Deployment (Netlify)
-
-This is a Vite static site. To deploy it with Netlify:
-
-1. Push this project to a GitHub repository, then connect or authorize that
-   repository in Netlify.
-2. Set the build command to `npm run build` and the publish directory to
-   `dist`.
-3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under the Netlify site's
-   environment variables, then redeploy. Use only the public anon key; never
-   expose a Supabase service-role key.
-4. The included `public/_redirects` file is copied into the build and forwards
-   deep links to `index.html`, so client-side routes work on refresh.
-
-No hosting account has been connected or authorized, and no repository or
-deployment exists yet. Connect/authorize GitHub and Netlify before requesting a
-live deployment.
